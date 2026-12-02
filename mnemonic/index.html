@@ -1728,9 +1728,9 @@ textarea#input:focus{border-color:#a9c8f6;box-shadow:0 0 0 4px rgba(47,111,237,.
    * 11. AI 모드 — Gemini(기본) / OpenAI, 사진 읽기 + 찰진 암기법
    * ------------------------------------------------------------------ */
   var AI_KEY = 'mnemo.ai.v1';
-  var AI_DEFAULT = { on: false, provider: 'gemini', key: '', model: 'gemini-2.5-flash' };
+  var AI_DEFAULT = { on: false, provider: 'gemini', key: '', model: 'gemini-3.5-flash-lite' };
   var MODELS = {
-    gemini: ['gemini-2.5-flash', 'gemini-2.0-flash', 'gemini-1.5-flash'],
+    gemini: ['gemini-3.5-flash-lite', 'gemini-3.6-flash', 'gemini-2.5-flash'],
     openai: ['gpt-4o-mini', 'gpt-4o', 'gpt-4.1-mini']
   };
   var STYLE_NAMES = { pun: '음차 말장난', story: '한 줄 상황극', acro: '앞글자 두문자', drip: '찰진 드립' };
@@ -1770,7 +1770,7 @@ textarea#input:focus{border-color:#a9c8f6;box-shadow:0 0 0 4px rgba(47,111,237,.
     sel.innerHTML = list.map(function (m) { return '<option value="' + m + '">' + m + '</option>'; }).join('');
     if (selected && list.indexOf(selected) >= 0) sel.value = selected;
     $('#aiModelNote').textContent = provider === 'gemini'
-      ? 'Gemini는 무료 키(AIza…)로 generativelanguage API를 브라우저에서 바로 호출해요. 기본은 gemini-2.5-flash.'
+      ? 'Gemini는 무료 키(AIza…)로 generativelanguage API를 브라우저에서 바로 호출해요. 기본 gemini-3.5-flash-lite는 무료 티어예요.'
       : 'OpenAI는 유료 키(sk-…)로 api.openai.com을 호출해요. 사진은 gpt-4o-mini부터 읽을 수 있어요.';
   }
   function aiErrorMsg(err) {
@@ -1912,8 +1912,7 @@ textarea#input:focus{border-color:#a9c8f6;box-shadow:0 0 0 4px rgba(47,111,237,.
     var parts = [{ text: prompt }].concat((images || []).map(function (im) {
       return { inline_data: { mime_type: im.mime || 'image/jpeg', data: im.b64 } };
     }));
-    var gc = { temperature: 1.0, responseMimeType: 'application/json', maxOutputTokens: 4096 };
-    if (/^gemini-2\.5/.test(model)) gc.thinkingConfig = { thinkingBudget: 0 };
+    var gc = { responseMimeType: 'application/json', maxOutputTokens: 4096 };
     return fetch(url, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
@@ -2468,7 +2467,7 @@ textarea#input:focus{border-color:#a9c8f6;box-shadow:0 0 0 4px rgba(47,111,237,.
     else toast(cfg.on ? 'AI 모드를 켰어요' : 'AI 모드를 껐어요');
   });
   $('#aiForget').addEventListener('click', function () {
-    LS.set(AI_KEY, { on: false, provider: 'gemini', key: '', model: 'gemini-2.5-flash' });
+    LS.set(AI_KEY, { on: false, provider: 'gemini', key: '', model: 'gemini-3.5-flash-lite' });
     $('#aiKey').value = '';
     $('#aiToggle').checked = false;
     setAiBadge();
@@ -2511,7 +2510,7 @@ textarea#input:focus{border-color:#a9c8f6;box-shadow:0 0 0 4px rgba(47,111,237,.
   updateDeckUI();
   setAiBadge();
   renderThumbs();
-  fillModels('gemini', 'gemini-2.5-flash');
+  fillModels('gemini', 'gemini-3.5-flash-lite');
 
   // 테스트/디버그용 (브라우저 콘솔에서 확인 가능)
   window.__mnemo = {
