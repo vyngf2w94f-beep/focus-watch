@@ -1775,7 +1775,7 @@ textarea#input:focus{border-color:#a9c8f6;box-shadow:0 0 0 4px rgba(47,111,237,.
   }
   function aiErrorMsg(err) {
     var m = String((err && err.message) || err || '');
-    if (/401|403|invalid api key|api_key_invalid|unauthenticated|permission/i.test(m)) return '키가 맞지 않아요. 다시 확인해 주세요';
+    if (/401|403|invalid api key|api key not valid|api_key_invalid|api key expired|invalid.*key|unauthenticated|permission/i.test(m)) return '키가 맞지 않아요. 다시 확인해 주세요';
     if (/429|quota|rate limit|resource_exhausted/i.test(m)) return '무료 사용량을 넘었어요. 잠시 뒤 다시 해보세요';
     if (/404|not found|not supported|unsupported/i.test(m)) return '이 모델을 쓸 수 없어요. 설정에서 모델을 바꿔 보세요';
     if (/time|시간/i.test(m)) return 'AI 응답이 너무 늦어요. 잠시 뒤 다시 해보세요';
@@ -2522,7 +2522,8 @@ textarea#input:focus{border-color:#a9c8f6;box-shadow:0 0 0 4px rgba(47,111,237,.
     addFiles: addFiles,
     state: state,
     parseAiJson: parseAiJson,
-    aiPrompt: aiPrompt
+    aiPrompt: aiPrompt,
+    aiErrorMsg: aiErrorMsg
   };
 })();
 
