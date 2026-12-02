@@ -419,6 +419,7 @@ textarea#input:focus{border-color:#a9c8f6;box-shadow:0 0 0 4px rgba(47,111,237,.
 @media (max-width:560px){
   .row.gen{display:grid;grid-template-columns:1fr 1fr;gap:9px}
   .row.gen .primary{grid-column:1/-1;width:100%}
+  #clearBtn{grid-column:1/-1}
   .results-head{display:grid;grid-template-columns:1fr auto;grid-template-areas:"title btn" "count btn";column-gap:10px;row-gap:2px;align-items:center}
   .results-head h2{grid-area:title}
   .results-head .count{grid-area:count}
@@ -434,6 +435,84 @@ textarea#input:focus{border-color:#a9c8f6;box-shadow:0 0 0 4px rgba(47,111,237,.
 }
 @media (prefers-reduced-motion:reduce){
   *{animation-duration:.001s !important;transition-duration:.001s !important}
+}
+
+/* ---------- photo attach ---------- */
+.attach{
+  margin-top:12px;border:1.5px dashed #cfdff2;border-radius:16px;background:#f9fcff;
+  padding:12px 12px 11px;transition:border-color .15s,background .15s,box-shadow .15s;
+}
+.attach.drag{border-color:#5b93f0;background:#eef6ff;box-shadow:0 0 0 4px rgba(47,111,237,.08)}
+.attach-head{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin-bottom:9px}
+.attach-head strong{font-size:13.5px;font-weight:800;color:#26476d}
+.attach-head span{font-size:11.5px;color:var(--muted)}
+.attach-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.attach-hint{font-size:11.5px;color:#8b9db0;line-height:1.55}
+.attach-hint b{color:#41628c;font-weight:800}
+.thumbs{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 10px}
+.thumb{
+  position:relative;margin:0;width:78px;height:78px;border-radius:12px;overflow:hidden;
+  border:1px solid #dbe7f6;background:#fff;box-shadow:0 6px 14px -12px rgba(20,40,70,.6);
+  animation:fade .2s ease;
+}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.thumb figcaption{
+  position:absolute;left:0;right:0;bottom:0;background:rgba(15,30,48,.62);color:#fff;
+  font-size:10px;text-align:center;padding:1px 0;letter-spacing:-.1px;
+}
+.thumb-x{
+  position:absolute;top:3px;right:3px;width:22px;height:22px;border-radius:50%;border:0;
+  background:rgba(15,30,48,.72);color:#fff;font-size:11px;line-height:1;display:grid;place-items:center;
+}
+.thumb-x:hover{background:#d53d58}
+.thumb-info{font-size:11.5px;color:#6d7f93;font-weight:700;margin:0 0 8px}
+.btn.ai{
+  background:linear-gradient(160deg,#f2edff,#e9e2ff);border-color:#dcd0ff;color:#5636c4;
+}
+.btn.ai:hover{background:linear-gradient(160deg,#ece4ff,#e0d6ff);border-color:#c9b8ff}
+.ai-status{
+  display:flex;align-items:center;gap:8px;margin-top:12px;font-size:12.5px;font-weight:700;color:#4c3aa8;
+  background:#f4f0ff;border:1px solid #e2d9ff;border-radius:12px;padding:10px 12px;
+}
+.ai-status::before{content:"";width:13px;height:13px;border-radius:50%;border:2px solid #b7a6f5;border-top-color:#5636c4;animation:spin .8s linear infinite;flex:none}
+@keyframes spin{to{transform:rotate(360deg)}}
+.ai-status.err{background:#fff5f5;border-color:#ffd9df;color:#b02b45}
+.ai-status.err::before{display:none}
+
+/* ---------- AI key guide ---------- */
+.key-guide{
+  border:1px solid #dcecff;background:linear-gradient(180deg,#f4f9ff,#fbfdff);
+  border-radius:15px;padding:13px 14px;margin-bottom:14px;transition:box-shadow .2s,border-color .2s;
+}
+.key-guide.hot{border-color:#9ec4f8;box-shadow:0 0 0 4px rgba(47,111,237,.09)}
+.key-guide .kg-head{font-size:13px;font-weight:900;color:#2158b8;margin-bottom:7px;letter-spacing:-.2px}
+.key-guide ol{margin:0;padding-left:19px;font-size:12.5px;line-height:1.8;color:#33465c}
+.key-guide ol li{margin-bottom:2px}
+.key-guide ol b{color:#1d54c4;font-weight:800}
+.key-guide code{
+  background:#eaf2ff;border:1px solid #d8e6fb;border-radius:6px;padding:1px 5px;
+  font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11px;color:#2f5aa8;
+}
+.key-guide .kg-link{
+  display:inline-flex;align-items:center;gap:5px;margin-top:8px;font-size:12.5px;font-weight:800;
+  color:#1d54c4;text-decoration:none;background:#fff;border:1px solid #cfe2fb;border-radius:9px;padding:6px 10px;
+}
+.key-guide .kg-link:hover{background:#eef6ff;border-color:#a9c8f6}
+.kg-foot{font-size:11px;color:#8b9db0;line-height:1.6;margin-top:6px}
+.ai-why{
+  font-size:12.5px;line-height:1.7;color:#33465c;background:#fff8e8;border:1px solid #ffe3b0;
+  border-radius:12px;padding:10px 12px;margin-bottom:12px;
+}
+.ai-why b{color:#a15a00}
+.group-note{
+  display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:700;color:#6a4bd0;
+  background:#f3efff;border:1px solid #e4dcff;border-radius:999px;padding:2px 8px;margin-left:2px;
+}
+@media (max-width:560px){
+  .attach-row{gap:8px}
+  .attach-hint{font-size:11px}
+  .thumb{width:70px;height:70px}
+  .key-guide ol{font-size:12px}
 }
 
 </style>
@@ -477,6 +556,21 @@ textarea#input:focus{border-color:#a9c8f6;box-shadow:0 0 0 4px rgba(47,111,237,.
         <code>단어, 단어 : 결과</code> · <code>A - B => 결과</code> · 쉼표로만 나열해도 됩니다.
         결과는 '흡수 저하', '대사 유도', '약효 증가'처럼 쓰면 암기 문장에 자연스럽게 붙어요.
       </p>
+
+      <div class="attach" id="attachZone">
+        <div class="attach-head">
+          <strong>📷 강의 슬라이드 사진</strong>
+          <span>표·형광펜·손글씨 메모까지 AI가 읽어서 핵심만 뽑아요</span>
+        </div>
+        <div class="thumb-info" id="thumbInfo"></div>
+        <div class="thumbs" id="thumbs" hidden></div>
+        <div class="attach-row">
+          <button class="btn soft sm" id="pickImg" type="button">📷 사진 선택</button>
+          <span class="attach-hint">끌어다 놓기 · <b>붙여넣기(Ctrl/⌘+V)</b> · 아이폰은 촬영도 OK</span>
+          <input type="file" id="fileInput" accept="image/*" multiple hidden>
+        </div>
+      </div>
+
       <div class="chips" id="chips">
         <button class="chip" type="button" data-sample="all"><span class="c-emoji">📚</span>사진 속 예시 10개</button>
         <button class="chip" type="button" data-sample="food"><span class="c-emoji">🍊</span>음식·약물 상호작용</button>
@@ -485,9 +579,11 @@ textarea#input:focus{border-color:#a9c8f6;box-shadow:0 0 0 4px rgba(47,111,237,.
       </div>
       <div class="row gen">
         <button class="btn primary" id="genBtn" type="button">✨ 암기법 만들기</button>
+        <button class="btn ai" id="aiDripBtn" type="button">🤖 AI 드립</button>
         <button class="btn ghost" id="sampleBtn" type="button">📋 예시 불러오기</button>
         <button class="btn ghost" id="clearBtn" type="button">지우기</button>
       </div>
+      <div class="ai-status" id="aiStatus" hidden></div>
     </div>
 
     <div class="results-head" id="resultsHead" hidden>
@@ -586,7 +682,18 @@ textarea#input:focus{border-color:#a9c8f6;box-shadow:0 0 0 4px rgba(47,111,237,.
       <h3 id="aiTitle">AI 모드 설정</h3>
       <button class="x" id="aiClose" type="button" aria-label="닫기">✕</button>
     </div>
-    <p class="lead">기본 엔진은 API 키 없이 바로 돌아가요. 더 기발한 문장을 원하면 본인 키를 넣어 AI로 뽑을 수 있어요. 키는 <b>이 브라우저(localStorage)에만</b> 저장되고, 생성할 때 해당 서비스로만 전송됩니다.</p>
+    <p class="lead">사진 속 핵심을 뽑고 입에 착 붙는 드립을 만들려면 AI 키가 필요해요. 아래 무료 Gemini 키를 30초 만에 발급해 넣으면, 키를 저장하는 순간 <b>AI 모드가 자동으로 켜집니다.</b></p>
+    <div class="ai-why" id="aiWhy" hidden></div>
+    <div class="key-guide" id="keyGuide">
+      <div class="kg-head">🔑 무료 Gemini 키 30초 발급 (카드 등록 없음)</div>
+      <ol>
+        <li><a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener"><b>aistudio.google.com/apikey</b></a> 열고 구글 로그인</li>
+        <li><b>Create API key</b> 누르기</li>
+        <li>나온 <code>AIza…</code> 키를 복사해 아래 <b>API 키</b>에 붙여넣고 <b>저장</b></li>
+      </ol>
+      <a class="kg-link" href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">🔗 무료 키 발급 페이지 열기</a>
+      <div class="kg-foot">키는 이 브라우저(localStorage)에만 저장되고, 생성할 때 Google로만 전송돼요. 사진도 저장되지 않아요.</div>
+    </div>
     <div class="switch-row">
       <div class="txt"><b>AI 모드 사용</b>끄면 언제나 내장 엔진으로 생성</div>
       <label class="switch"><input type="checkbox" id="aiToggle" aria-label="AI 모드 사용"><i></i></label>
@@ -594,13 +701,13 @@ textarea#input:focus{border-color:#a9c8f6;box-shadow:0 0 0 4px rgba(47,111,237,.
     <div class="form-row">
       <label for="aiProvider">제공자</label>
       <select id="aiProvider">
+        <option value="gemini">Google Gemini (무료 키 추천)</option>
         <option value="openai">OpenAI (GPT)</option>
-        <option value="gemini">Google Gemini</option>
       </select>
     </div>
     <div class="form-row">
       <label for="aiKey">API 키</label>
-      <input type="password" id="aiKey" placeholder="sk-... 또는 AIza..." autocomplete="off" spellcheck="false">
+      <input type="password" id="aiKey" placeholder="AIza... (Gemini) 또는 sk-... (OpenAI)" autocomplete="off" spellcheck="false">
       <div class="form-note">브라우저에서 직접 호출하므로 키가 노출될 수 있어요. 공용 PC에서는 쓰지 마세요.</div>
     </div>
     <div class="form-row">
@@ -1104,19 +1211,19 @@ textarea#input:focus{border-color:#a9c8f6;box-shadow:0 0 0 4px rgba(47,111,237,.
    * 4. 효과 문장 만들기
    * ------------------------------------------------------------------ */
   var EFFECT_RULES = [
-    { re: /흡수.*(증가|촉진|상승|좋)/, tag: '흡수 증가', clauses: ['약이 쏙쏙 들어갔더라', '흡수가 확 올랐더라', '뱃속으로 잘 넘어갔더라'], leads: ['쏙 들어가게 해 놓고'] },
-    { re: /흡수.*(저하|감소|억제|방해|떨어)/, tag: '흡수 저하', clauses: ['약이 하나도 안 들어갔더라', '흡수가 콱 막혔더라', '먹어도 소용이 없더라'], leads: ['입구를 막아 놓고'] },
-    { re: /(형성|복합체|착체|킬레이트)/, tag: '복합체 형성', clauses: ['둘이 딱 붙어 버렸더라', '안 녹는 덩어리가 생겼더라', '손에 손잡고 떨어졌더라'], leads: ['딱 붙게 만들어 놓고'] },
-    { re: /(경쟁|수송체)/, tag: '수송체 경쟁', clauses: ['같은 문에서 줄을 서서 싸웠더라', '수송체 자리를 두고 다퉜더라', '먼저 타려고 난리였더라'], leads: ['같은 문에 줄 세워 놓고'] },
-    { re: /(억제|저해|차단)/, tag: '억제', clauses: ['약효가 꾹 눌렸더라', '효과가 콱 막혔더라', '아무 일도 못 일어났더라'], leads: ['꾹 눌러 놓고'] },
-    { re: /(유도|촉진|자극)/, tag: '대사 유도', clauses: ['간이 약을 더 빨리 태워 버렸더라', '대사 공장이 풀가동됐더라', '일꾼을 잔뜩 불러 모았더라'], leads: ['공장을 풀가동해 놓고'] },
-    { re: /(증가|상승|항진|강화)/, tag: '증가', clauses: ['약효가 확 커졌더라', '효과가 빵빵해졌더라', '약발이 세게 올랐더라'], leads: ['약발을 확 올려 놓고'] },
-    { re: /(감소|저하|약화|떨어)/, tag: '감소', clauses: ['약효가 뚝 떨어졌더라', '효과가 슬금슬금 줄었더라', '힘이 쭉 빠졌더라'], leads: ['약발을 뚝 깎아 놓고'] },
-    { re: /(산도|위산|pH)/, tag: '산도 변화', clauses: ['산도가 확 변했더라', '속이 뒤집혔더라', '위 속이 난리가 났더라'], leads: ['산도를 흔들어 놓고'] },
-    { re: /(소화|못\s*함|불가)/, tag: '소화 못 함', clauses: ['결국 아무것도 못 먹었더라', '밥을 못 넘겼더라', '속이 꽉 막혔더라'], leads: ['입을 틀어막아 놓고'] },
-    { re: /(독성|부작용|위험)/, tag: '독성', clauses: ['탈이 났더라', '몸이 아파졌더라', '사고가 터졌더라'], leads: ['사고를 쳐 놓고'] },
-    { re: /(반감기|지속)/, tag: '반감기', clauses: ['약이 오래오래 버텼더라', '안 없어지고 계속 남았더라'], leads: ['끈질기게 붙잡아 놓고'] },
-    { re: /(배설|청소율|제거)/, tag: '배설', clauses: ['약이 화장실로 직행했더라', '몸 밖으로 쏙 빠져나갔더라'], leads: ['화장실로 보내 놓고'] }
+    { re: /흡수.*(증가|촉진|상승|좋)/, tag: '흡수 증가', clauses: ['약이 쏙 들어갔어', '흡수는 확 올랐어', '뱃속으로 잘 넘어갔어'], leads: ['쏙 들어가게 해 놓고'] },
+    { re: /흡수.*(저하|감소|억제|방해|떨어)/, tag: '흡수 저하', clauses: ['흡수는 콱 막혔어', '약이 하나도 안 들어갔어', '먹어도 소용없었어'], leads: ['입구 막아 놓고'] },
+    { re: /(형성|복합체|착체|킬레이트)/, tag: '복합체 형성', clauses: ['둘이 딱 붙었어', '안 녹는 덩어리 됐어', '손에 손잡고 떨어졌어'], leads: ['딱 붙여 놓고'] },
+    { re: /(경쟁|수송체)/, tag: '수송체 경쟁', clauses: ['같은 문에서 줄 섰어', '수송체 자리 두고 싸웠어', '먼저 타려고 난리였어'], leads: ['같은 문에 줄 세워 놓고'] },
+    { re: /(억제|저해|차단)/, tag: '억제', clauses: ['약효는 꾹 눌렸어', '효과가 콱 막혔어', '아무 일도 안 일어났어'], leads: ['꾹 눌러 놓고'] },
+    { re: /(유도|촉진|자극)/, tag: '대사 유도', clauses: ['간이 약을 빨리 태워버렸어', '대사 공장 풀가동이야', '일꾼을 잔뜩 불렀어'], leads: ['공장 돌려 놓고'] },
+    { re: /(증가|상승|항진|강화)/, tag: '증가', clauses: ['약발이 확 올랐어', '효과가 빵빵해졌어', '약이 세게 들어왔어'], leads: ['약발 올려 놓고'] },
+    { re: /(감소|저하|약화|떨어)/, tag: '감소', clauses: ['약발이 뚝 떨어졌어', '힘이 쭉 빠졌어', '효과가 슬금슬금 줄었어'], leads: ['약발 깎아 놓고'] },
+    { re: /(산도|위산|pH)/, tag: '산도 변화', clauses: ['산도가 확 변했어', '속이 뒤집혔어', '위 속이 난리 났어'], leads: ['산도 흔들어 놓고'] },
+    { re: /(소화|못\s*함|불가)/, tag: '소화 못 함', clauses: ['아무것도 못 먹었어', '밥을 못 넘겼어', '속이 꽉 막혔어'], leads: ['입 틀어막아 놓고'] },
+    { re: /(독성|부작용|위험)/, tag: '독성', clauses: ['탈이 났어', '몸이 아파졌어', '사고가 터졌어'], leads: ['사고 쳐 놓고'] },
+    { re: /(반감기|지속)/, tag: '반감기', clauses: ['약이 오래 버텼어', '안 없어지고 계속 남았어'], leads: ['끈질기게 붙잡아 놓고'] },
+    { re: /(배설|청소율|제거)/, tag: '배설', clauses: ['약이 화장실로 직행했어', '몸 밖으로 쏙 빠져나갔어'], leads: ['화장실로 보내 놓고'] }
   ];
   function effectInfo(effect, rnd) {
     var e = String(effect || '').trim();
@@ -1128,7 +1235,7 @@ textarea#input:focus{border-color:#a9c8f6;box-shadow:0 0 0 4px rgba(47,111,237,.
       }
     }
     var short = e.split(/[,，]/)[0].trim();
-    return { tag: short, clause: short + ' 됐더라', lead: short + ' 해 놓고' };
+    return { tag: short, clause: short + ' 됐어', lead: short + ' 해 놓고' };
   }
 
   /* ------------------------------------------------------------------ *
@@ -1242,21 +1349,21 @@ textarea#input:focus{border-color:#a9c8f6;box-shadow:0 0 0 4px rgba(47,111,237,.
     var A = anchors.map(function (a) { return a.html; });
     var P = anchors.map(function (a) { return a.plain; });
     var first = A[0], rest = A.slice(1).join(' ');
-    var clause = eff.clause || '결국 아무 일도 없었다';
+    var clause = eff.clause || '결국 아무 일도 없었어';
     var html;
     var mode = Math.floor(rnd() * 3);
-    var p0i = josaOf(P[0], 'i'), p0e = josaOf(P[0], 'eul'), p0r = josaOf(P[0], 'rang');
+    var p0e = josaOf(P[0], 'eul'), p0r = josaOf(P[0], 'rang');
     var pLastI = josaOf(P[P.length - 1], 'i'), pLastE = josaOf(P[P.length - 1], 'eul');
     if (anchors.length === 1) {
       if (mode === 0) html = esc(place) + '에서 ' + first + ' 혼자 ' + esc(clause) + '.';
-      else if (mode === 1) html = esc(person) + josaOf(person, 'i') + ' ' + esc(place) + '에서 ' + first + p0e + ' 보고 한숨 쉬었다. ' + esc(clause) + '.';
-      else html = '오늘 ' + esc(place) + '. ' + first + p0i + ' ' + esc(clause) + '.';
+      else if (mode === 1) html = esc(person) + '이 ' + esc(place) + '에서 ' + first + p0e + ' 보고 ' + esc(clause) + '.';
+      else html = '오늘 ' + esc(place) + '. ' + first + ' 혼자 ' + esc(clause) + '.';
     } else if (mode === 0) {
-      html = esc(place) + '에서 ' + first + p0r + ' ' + rest + pLastI + ' 마주쳤다. 그러고는 ' + esc(clause) + '.';
+      html = esc(place) + '에서 ' + first + p0r + ' ' + rest + pLastI + ' 마주쳤어. 결국 ' + esc(clause) + '.';
     } else if (mode === 1) {
-      html = first + p0r + ' ' + rest + pLastI + ' ' + esc(place) + '에서 만났다. 결국 ' + esc(clause) + '.';
+      html = first + p0r + ' ' + rest + '이 ' + esc(place) + '에서 만났어. 그러고 ' + esc(clause) + '.';
     } else {
-      html = '오늘 ' + esc(place) + '. ' + esc(person) + josaOf(person, 'i') + ' ' + first + p0r + ' ' + rest + pLastE + ' 불렀다. 그런데 ' + esc(clause) + '.';
+      html = '오늘 ' + esc(place) + '. ' + esc(person) + '이 ' + first + p0r + ' ' + rest + pLastE + ' 불렀어. 근데 ' + esc(clause) + '.';
     }
     var plain = anchors.map(function (a) { return a.plain; }).join(' ') + ' — ' + clause;
     return {
@@ -1368,7 +1475,7 @@ textarea#input:focus{border-color:#a9c8f6;box-shadow:0 0 0 4px rgba(47,111,237,.
   /* ------------------------------------------------------------------ *
    * 7. 화면 렌더
    * ------------------------------------------------------------------ */
-  var state = { groups: [], seed: (Date.now() % 100000) | 0 };
+  var state = { groups: [], images: [], seed: (Date.now() % 100000) | 0 };
 
   function renderResults() {
     var wrap = $('#results');
@@ -1384,11 +1491,12 @@ textarea#input:focus{border-color:#a9c8f6;box-shadow:0 0 0 4px rgba(47,111,237,.
         '<div class="group-head"><span class="group-num">' + (gi + 1) + '</span><span class="group-src">' +
         esc(g.card.terms.map(function (t) { return t.raw; }).join(' · ')) +
         (g.card.effect ? '<span class="arrow">→</span>' + esc(g.card.effect) : '') +
-        '</span></div><div class="grid">';
+        '</span>' + (g.note ? '<span class="group-note">📷 ' + esc(g.note) + '</span>' : '') +
+        '</div><div class="grid">';
       var body = g.cands.map(function (c, ci) {
         total++;
         var leg = c.legend.length ? '<ul class="legend">' + c.legend.map(function (l) {
-          return '<li><span class="lv">' + esc(l.to) + '</span><span class="le">' + esc(l.from) + '</span>' +
+          return '<li>' + (l.to ? '<span class="lv">' + esc(l.to) + '</span>' : '') + '<span class="le">' + esc(l.from) + '</span>' +
             (l.hint ? '<span class="lk">· ' + esc(l.hint) + '</span>' : '') + '</li>';
         }).join('') + '</ul>' : '';
         return '<article class="mn m-' + c.style + '" data-g="' + gi + '" data-c="' + ci + '">' +
@@ -1529,101 +1637,510 @@ textarea#input:focus{border-color:#a9c8f6;box-shadow:0 0 0 4px rgba(47,111,237,.
   /* ------------------------------------------------------------------ *
    * 10. AI 모드
    * ------------------------------------------------------------------ */
+  /* ------------------------------------------------------------------ *
+   * 10. 사진 첨부 — 캔버스에서 자동 리사이즈/압축 후 base64
+   * ------------------------------------------------------------------ */
+  var IMG_MAX = 8, IMG_SIDE = 1600, IMG_Q = 0.85, imgSeq = 0;
+  function kbOfB64(b64) { return Math.max(1, Math.round(String(b64 || '').length * 0.75 / 1024)); }
+  function totalImgKb() {
+    return state.images.reduce(function (a, im) { return a + (im.kb || 0); }, 0);
+  }
+  function loadViaImg(file) {
+    return new Promise(function (resolve, reject) {
+      var url = URL.createObjectURL(file);
+      var img = new Image();
+      img.onload = function () { URL.revokeObjectURL(url); resolve(img); };
+      img.onerror = function () { URL.revokeObjectURL(url); reject(new Error('image decode failed')); };
+      img.src = url;
+    });
+  }
+  function loadBitmap(file) {
+    if (window.createImageBitmap) {
+      // 아이폰 세로 사진의 EXIF 회전을 먼저 반영한다.
+      return createImageBitmap(file, { imageOrientation: 'from-image' })
+        .catch(function () { return createImageBitmap(file); })
+        .catch(function () { return loadViaImg(file); });
+    }
+    return loadViaImg(file);
+  }
+  function compressImage(file) {
+    return loadBitmap(file).then(function (bmp) {
+      var w = bmp.width, h = bmp.height;
+      var scale = Math.min(1, IMG_SIDE / Math.max(w, h || 1));
+      var tw = Math.max(1, Math.round(w * scale)), th = Math.max(1, Math.round(h * scale));
+      var cv = document.createElement('canvas');
+      cv.width = tw; cv.height = th;
+      var ctx = cv.getContext('2d');
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, tw, th);
+      ctx.drawImage(bmp, 0, 0, tw, th);
+      if (bmp.close) bmp.close();
+      var dataUrl = cv.toDataURL('image/jpeg', IMG_Q);
+      var b64 = dataUrl.split(',')[1] || '';
+      return {
+        dataUrl: dataUrl, b64: b64, mime: 'image/jpeg',
+        w: tw, h: th, kb: kbOfB64(b64),
+        origW: w, origH: h, origKb: Math.max(1, Math.round((file.size || 0) / 1024))
+      };
+    });
+  }
+  function addFiles(fileList) {
+    var files = Array.prototype.slice.call(fileList || []).filter(function (f) {
+      return f && (/^image\//.test(f.type) || /\.(jpe?g|png|webp|heic|heif)$/i.test(f.name || ''));
+    });
+    if (!files.length) { toast('이미지 파일만 올릴 수 있어요'); return; }
+    var room = IMG_MAX - state.images.length;
+    if (room <= 0) { toast('사진은 최대 ' + IMG_MAX + '장까지예요'); return; }
+    if (files.length > room) toast('사진은 최대 ' + IMG_MAX + '장까지라 ' + room + '장만 넣었어요');
+    files.slice(0, room).forEach(function (f) {
+      compressImage(f).then(function (im) {
+        im.id = 'i' + (++imgSeq) + '_' + Date.now().toString(36);
+        im.name = f.name || '사진';
+        state.images.push(im);
+        renderThumbs();
+        if (state.images.length === 1) toast('사진 넣었어요 — AI가 핵심을 읽어요');
+      }).catch(function (err) {
+        console.warn(err);
+        toast('사진을 읽지 못했어요: ' + (f.name || '이미지'));
+      });
+    });
+  }
+  function renderThumbs() {
+    var box = $('#thumbs');
+    var n = state.images.length;
+    box.hidden = n === 0;
+    $('#thumbInfo').textContent = n
+      ? '사진 ' + n + '장 · 약 ' + totalImgKb() + 'KB · 긴 변 ' + IMG_SIDE + 'px로 자동 압축됨'
+      : '';
+    box.innerHTML = state.images.map(function (im) {
+      return '<figure class="thumb" data-img="' + esc(im.id) + '">' +
+        '<img src="' + esc(im.dataUrl) + '" alt="' + esc(im.name || '첨부 사진') + '">' +
+        '<button class="thumb-x" type="button" data-imgdel="' + esc(im.id) + '" aria-label="사진 삭제">✕</button>' +
+        '<figcaption>' + (im.kb || 0) + 'KB</figcaption></figure>';
+    }).join('');
+  }
+  function clearImages() {
+    state.images = [];
+    renderThumbs();
+  }
+
+  /* ------------------------------------------------------------------ *
+   * 11. AI 모드 — Gemini(기본) / OpenAI, 사진 읽기 + 찰진 암기법
+   * ------------------------------------------------------------------ */
   var AI_KEY = 'mnemo.ai.v1';
-  var AI_DEFAULT = { on: false, provider: 'openai', key: '', model: 'gpt-4o-mini' };
+  var AI_DEFAULT = { on: false, provider: 'gemini', key: '', model: 'gemini-2.5-flash' };
   var MODELS = {
-    openai: ['gpt-4o-mini', 'gpt-4.1-mini', 'gpt-4o', 'gpt-4.1'],
-    gemini: ['gemini-2.0-flash', 'gemini-2.5-flash', 'gemini-1.5-flash']
+    gemini: ['gemini-2.5-flash', 'gemini-2.0-flash', 'gemini-1.5-flash'],
+    openai: ['gpt-4o-mini', 'gpt-4o', 'gpt-4.1-mini']
   };
+  var STYLE_NAMES = { pun: '음차 말장난', story: '한 줄 상황극', acro: '앞글자 두문자', drip: '찰진 드립' };
+
   function aiCfg() { return Object.assign({}, AI_DEFAULT, LS.get(AI_KEY, {})); }
+  function aiHasKey() { return !!aiCfg().key; }
   function setAiBadge() {
     var c = aiCfg();
     var on = !!(c.on && c.key);
     $('#aiBtn').classList.toggle('on', on);
     $('#aiDot').style.background = on ? '#0fb3a3' : '#c9d6e6';
+    $('#aiBtn').setAttribute('aria-label', on ? 'AI 모드 켜짐 — 설정 열기' : 'AI 모드 설정 열기');
   }
-  function openAiModal() {
+  function openAiModal(reason) {
     var c = aiCfg();
     $('#aiToggle').checked = !!c.on;
     $('#aiProvider').value = c.provider;
     $('#aiKey').value = c.key || '';
     fillModels(c.provider, c.model);
+    var why = $('#aiWhy');
+    if (reason === 'no-key') {
+      why.hidden = false;
+      why.innerHTML = '📷 <b>사진에서 핵심을 뽑으려면 AI 키가 필요해요.</b><br>아래 3단계면 30초에 끝나요. 무료 Gemini 키는 카드 등록도 없어요.';
+    } else if (reason === 'drip') {
+      why.hidden = false;
+      why.innerHTML = '🤖 <b>AI 드립은 무료 Gemini 키만 있으면 돼요.</b><br>아래 3단계로 키를 받아 붙여넣으면 바로 시작해요.';
+    } else {
+      why.hidden = true;
+    }
+    $('#keyGuide').classList.toggle('hot', !!reason);
     $('#aiModal').classList.add('open');
+    if (reason) setTimeout(function () { $('#keyGuide').scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }, 90);
   }
   function fillModels(provider, selected) {
     var sel = $('#aiModel');
-    sel.innerHTML = MODELS[provider].map(function (m) { return '<option value="' + m + '">' + m + '</option>'; }).join('');
-    if (selected && MODELS[provider].indexOf(selected) >= 0) sel.value = selected;
-    $('#aiModelNote').textContent = provider === 'openai'
-      ? 'OpenAI는 브라우저에서 바로 호출됩니다(api.openai.com).'
-      : 'Gemini는 generativelanguage API로 호출됩니다.';
+    var list = MODELS[provider] || MODELS.gemini;
+    sel.innerHTML = list.map(function (m) { return '<option value="' + m + '">' + m + '</option>'; }).join('');
+    if (selected && list.indexOf(selected) >= 0) sel.value = selected;
+    $('#aiModelNote').textContent = provider === 'gemini'
+      ? 'Gemini는 무료 키(AIza…)로 generativelanguage API를 브라우저에서 바로 호출해요. 기본은 gemini-2.5-flash.'
+      : 'OpenAI는 유료 키(sk-…)로 api.openai.com을 호출해요. 사진은 gpt-4o-mini부터 읽을 수 있어요.';
+  }
+  function aiErrorMsg(err) {
+    var m = String((err && err.message) || err || '');
+    if (/401|403|invalid api key|api_key_invalid|unauthenticated|permission/i.test(m)) return '키가 맞지 않아요. 다시 확인해 주세요';
+    if (/429|quota|rate limit|resource_exhausted/i.test(m)) return '무료 사용량을 넘었어요. 잠시 뒤 다시 해보세요';
+    if (/404|not found|not supported|unsupported/i.test(m)) return '이 모델을 쓸 수 없어요. 설정에서 모델을 바꿔 보세요';
+    if (/time|시간/i.test(m)) return 'AI 응답이 너무 늦어요. 잠시 뒤 다시 해보세요';
+    return 'AI 호출에 실패했어요. 키와 인터넷을 확인해 주세요';
   }
 
-  function aiPrompt(card) {
-    return '너는 약대생을 위한 한국어 암기법 작가다. 아래 약물/용어와 결과를 억지로라도 재밌게 연결한 암기 문장 3개를 만들어라.\n' +
-      '- 스타일: ①음차 말장난형(영어 발음을 한국어 말로 비틀기, 예: itra→있드라, vastin→봤을때) ②앞글자 두문자형 ③한 줄 상황극형\n' +
-      '- 각 문장에는 어떤 영어 조각이 어떤 한국어 말장난인지 괄호로 표시해라. 예: 봤을때(vastin)\n' +
-      '- 한국어 반말, 40자 이내, 실제 시험에서 떠오를 만큼 짧고 웃기게.\n' +
-      '- 결과(효과)도 문장 안에 자연스럽게 녹여라.\n' +
-      '입력: ' + card.terms.map(function (t) { return t.raw; }).join(', ') + (card.effect ? ' => ' + card.effect : '') + '\n' +
-      '출력은 JSON 배열만: [{"style":"말장난","text":"..."},{"style":"두문자","text":"..."},{"style":"상황극","text":"..."}]';
+  function aiPrompt(card, opts) {
+    opts = opts || {};
+    var L = [];
+    L.push('너는 약대 시험 직전 학생 옆에서 암기법을 뽑아주는 한국어 암기 코치다.');
+    L.push('목표: 시험에 나올 핵심만 골라, 입에 착 붙는 짧은 한국어 암기 문장으로 바꾼다.');
+    L.push('');
+    if (opts.mode === 'vision') {
+      L.push('[1] 첨부한 강의 슬라이드 사진을 읽어라. 표·형광펜·밑줄·동그라미·화살표·손글씨 메모가 시험 핵심이다.');
+      L.push('    "*여기 내용만 기억하면 된다", "★" 같은 메모가 붙은 곳을 최우선으로 뽑아라.');
+      L.push('    표는 (약물/원인 → 결과) 짝으로 뽑고, 잡설·설명문은 버려라. 사진이 여러 장이면 겹치는 항목은 합쳐라.');
+      L.push('    핵심 항목은 최대 8개. 사진에 글자가 없으면 텍스트 힌트만 써라.');
+    } else if (opts.mode === 'textAll') {
+      L.push('[1] 아래 텍스트는 여러 줄이다. 각 줄마다 (약물/원인 → 결과) 짝을 하나씩 뽑아라.');
+      L.push('    줄 수와 items 개수를 똑같이 맞추고, 입력 순서를 그대로 지켜라. 없는 내용은 지어내지 마라.');
+    } else {
+      L.push('[1] 아래 입력 한 줄에서 (약물/원인 → 결과) 짝을 정확히 뽑아라. 입력에 없는 내용은 지어내지 마라.');
+    }
+    L.push('[2] 각 항목마다 서로 다른 스타일 3개를 만들어라.');
+    L.push('    ① 음차 말장난: 영어 발음을 한국어 단어로 비틀기. 예) vastatin→봤을때, itra→있드라, picin→피신, Tetra→뎄드라');
+    L.push('    ② 병맛 상황극: 장소·인물 붙인 한 줄. 예) 대사관 오니(대사 유도) 바와 카로 피신(picin)');
+    L.push('    ③ 앞글자 두문자: 앞글자만 모은 말. 예) Anti T');
+    L.push('    ④ 찰진 드립: 요즘 말투 반말 한 줄. 예) Anti T 노래 부르는 르세라핌 라이브 소화 못 함');
+    L.push('[3] 톤 예시 — 이 정도로 짧고 웃겨야 한다:');
+    L.push('    "착한 형(착체 형성)이 다양(다가 양이온)하게 뎄드라(Tetra)"');
+    L.push('    "커피 마시며 테니스(Tannins) 하러(Halo) 온 난 이성용(난용성)"');
+    L.push('    "자몽이 씹쓰리(CYP3A4) 씹어서 아토(Atorva) 약발 확 올랐어"');
+    L.push('[4] 규칙: 한국어 반말. 문장 하나 35자 이내. 영어 조각은 바로 뒤에 (원어) 표시. 설명·이모지·따옴표 금지. 숫자와 용량은 그대로 둬라.');
+    if (opts.mode === 'textAll') {
+      L.push('[5] items 배열에는 입력 각 줄당 정확히 1개씩, 입력과 같은 순서로 넣어라. 출력은 아래 형식의 JSON 객체 하나만. 코드블록·설명 없이 JSON만.');
+    } else if (opts.mode === 'vision') {
+      L.push('[5] 출력은 아래 형식의 JSON 객체 하나만. 코드블록·설명 없이 JSON만.');
+    } else {
+      L.push('[5] 출력은 아래 형식의 JSON 객체 하나만. items 배열에는 이 입력 한 줄에 대한 항목 1개만 넣어라. 코드블록·설명 없이 JSON만.');
+    }
+    L.push('{"items":[{"terms":["자몽","Atorvastatin"],"effect":"CYP3A4 억제, 약효 증가","source":"형광펜 친 표 2행",');
+    L.push('"candidates":[{"style":"음차 말장난","text":"자몽이 씹쓰리(CYP3A4) 씹어서 아토(Atorva) 약발 확 올랐어","legend":[{"to":"씹쓰리","from":"CYP3A4"}]},');
+    L.push('{"style":"병맛 상황극","text":"자몽이 아토(Atorva) 데리고 도서관 가서 약발 올렸어"},');
+    L.push('{"style":"앞글자 두문자","text":"자·아 → 씹쓰리 (자몽·Atorvastatin → CYP3A4)"}]}]}');
+    if (opts.text) {
+      L.push('');
+      L.push('[텍스트]');
+      L.push(String(opts.text).slice(0, 3000));
+    }
+    if (!opts.text && opts.mode !== 'vision' && card) {
+      L.push('');
+      L.push('[텍스트]');
+      L.push(card.terms.map(function (t) { return t.raw; }).join(', ') + (card.effect ? ' => ' + card.effect : ''));
+    }
+    return L.join('\n');
+  }
+
+  function trimText(s) {
+    return String(s == null ? '' : s)
+      .replace(/\*\*/g, '')
+      .replace(/^[\s"'`]+|[\s"'`]+$/g, '')
+      .trim();
+  }
+  function aiHtml(text) {
+    var s = esc(trimText(text));
+    return s.replace(/[\(\[]([A-Za-z][A-Za-z0-9\-\s]{1,28})[\)\]]/g, function (m, w) {
+      return '<b class="src">(' + w.trim() + ')</b>';
+    });
+  }
+  function aiLegend(x, text) {
+    var out = [];
+    if (x && Array.isArray(x.legend)) {
+      x.legend.forEach(function (l) {
+        if (!l) return;
+        var from = String(l.from || l.en || '').replace(/^=\s*/, '').trim();
+        var to = String(l.to || l.ko || '').trim();
+        if (from || to) out.push({ to: to, from: '= ' + from, full: '', hint: '' });
+      });
+    }
+    if (!out.length) {
+      var re = /[\(\[]([A-Za-z][A-Za-z0-9\-\s]{1,28})[\)\]]/g, m;
+      while ((m = re.exec(String(text || '')))) out.push({ to: '', from: '= ' + m[1].trim(), full: '', hint: '' });
+    }
+    return out;
+  }
+  function normAiCand(x) {
+    var text = trimText(typeof x === 'string' ? x : (x && (x.text || x.mn || x.mnemonic || x.drip)));
+    if (!text) return null;
+    var rawStyle = String((x && (x.style || x.type)) || '');
+    var style = /두문자|acro|initial|앞글자/i.test(rawStyle) ? 'acro'
+      : /상황|story|병맛/i.test(rawStyle) ? 'story'
+        : /찰진|드립|drip/i.test(rawStyle) ? 'drip' : 'pun';
+    var name = rawStyle ? 'AI · ' + rawStyle : 'AI · ' + STYLE_NAMES[style];
+    return { style: style, styleName: name, html: aiHtml(text), plain: text, legend: aiLegend(x, text) };
+  }
+  function normAiItem(it) {
+    if (!it) return null;
+    var terms = (Array.isArray(it.terms) ? it.terms : (it.terms ? [it.terms] : []))
+      .map(trimText).filter(Boolean);
+    var effect = trimText(it.effect || it.result || '');
+    var rawCands = it.candidates || it.mnemonics || it.drips || [];
+    if (!Array.isArray(rawCands)) rawCands = [rawCands];
+    var cands = rawCands.map(normAiCand).filter(Boolean);
+    if (!terms.length && !effect) return null;
+    return { terms: terms, effect: effect, note: trimText(it.source || it.note || ''), cands: cands };
   }
   function parseAiJson(txt) {
     var s = String(txt || '').replace(/```json/gi, '').replace(/```/g, '').trim();
-    var a = s.indexOf('['), b = s.lastIndexOf(']');
-    if (a >= 0 && b > a) s = s.slice(a, b + 1);
-    var arr = JSON.parse(s);
-    if (!Array.isArray(arr)) throw new Error('bad json');
-    return arr.filter(function (x) { return x && x.text; }).slice(0, 4).map(function (x) {
-      var text = String(x.text);
-      return {
-        style: 'ai',
-        styleName: 'AI · ' + (x.style || '아이디어'),
-        html: esc(text).replace(/\(([a-zA-Z][a-zA-Z0-9\-]{1,})\)/g, '<b class="src">($1)</b>'),
-        plain: text,
-        legend: []
-      };
-    });
+    if (!s) throw new Error('AI 응답이 비었어요');
+    function grab(a, b) {
+      var i = s.indexOf(a), j = s.lastIndexOf(b);
+      return i >= 0 && j > i ? s.slice(i, j + 1) : '';
+    }
+    var obj = null, arr = null;
+    try { obj = JSON.parse(grab('{', '}') || s); } catch (e) {}
+    if (obj && Array.isArray(obj.items)) {
+      var items = obj.items.map(normAiItem).filter(Boolean);
+      if (items.length) return items;
+    }
+    try { arr = JSON.parse(grab('[', ']') || s); } catch (e) {}
+    if (Array.isArray(arr)) {
+      if (arr.length && (arr[0] && (arr[0].candidates || arr[0].terms))) {
+        return arr.map(normAiItem).filter(Boolean);
+      }
+      var c = arr.map(normAiCand).filter(Boolean);
+      if (c.length) return [{ terms: [], effect: '', note: '', cands: c }];
+    }
+    throw new Error('AI 응답 형식이 올바르지 않아요');
   }
-  function callOpenAI(cfg, card) {
-    return fetch('https://api.openai.com/v1/chat/completions', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + cfg.key },
-      body: JSON.stringify({
-        model: cfg.model,
-        temperature: 1.0,
-        messages: [
-          { role: 'system', content: '너는 한국어 암기법 작가다. 반드시 JSON 배열만 출력한다.' },
-          { role: 'user', content: aiPrompt(card) }
-        ]
-      })
-    }).then(function (r) {
-      if (!r.ok) return r.text().then(function (t) { throw new Error('OpenAI ' + r.status + ': ' + t.slice(0, 160)); });
-      return r.json();
-    }).then(function (j) {
-      return parseAiJson(j.choices[0].message.content);
-    });
-  }
-  function callGemini(cfg, card) {
-    var url = 'https://generativelanguage.googleapis.com/v1beta/models/' + encodeURIComponent(cfg.model) + ':generateContent?key=' + encodeURIComponent(cfg.key);
+
+  function geminiOnce(cfg, model, prompt, images) {
+    var url = 'https://generativelanguage.googleapis.com/v1beta/models/' + encodeURIComponent(model) +
+      ':generateContent?key=' + encodeURIComponent(cfg.key);
+    var parts = [{ text: prompt }].concat((images || []).map(function (im) {
+      return { inline_data: { mime_type: im.mime || 'image/jpeg', data: im.b64 } };
+    }));
+    var gc = { temperature: 1.0, responseMimeType: 'application/json', maxOutputTokens: 4096 };
+    if (/^gemini-2\.5/.test(model)) gc.thinkingConfig = { thinkingBudget: 0 };
     return fetch(url, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        contents: [{ parts: [{ text: aiPrompt(card) }] }],
-        generationConfig: { temperature: 1.0 }
-      })
+      body: JSON.stringify({ contents: [{ role: 'user', parts: parts }], generationConfig: gc })
     }).then(function (r) {
-      if (!r.ok) return r.text().then(function (t) { throw new Error('Gemini ' + r.status + ': ' + t.slice(0, 160)); });
-      return r.json();
-    }).then(function (j) {
-      var txt = j.candidates && j.candidates[0] && j.candidates[0].content.parts.map(function (p) { return p.text; }).join('');
+      return r.text().then(function (t) {
+        if (!r.ok) throw new Error('Gemini ' + r.status + ': ' + t.slice(0, 220));
+        return t;
+      });
+    }).then(function (t) {
+      var j = JSON.parse(t);
+      var c = j.candidates && j.candidates[0];
+      if (!c) throw new Error('Gemini 응답 없음: ' + JSON.stringify(j).slice(0, 160));
+      var txt = ((c.content && c.content.parts) || []).map(function (p) { return p.text || ''; }).join('');
+      if (!txt.trim()) throw new Error('Gemini 응답이 비었어요 (' + (c.finishReason || 'EMPTY') + ')');
       return parseAiJson(txt);
     });
   }
+  function geminiWithFallback(cfg, prompt, images) {
+    var list = [cfg.model].concat(MODELS.gemini.filter(function (m) { return m !== cfg.model; }));
+    function tryNext(i) {
+      if (i >= list.length) return Promise.reject(new Error('Gemini 모델을 찾지 못했어요'));
+      return geminiOnce(cfg, list[i], prompt, images).catch(function (err) {
+        if (/Gemini 404|not found|not supported|unsupported|invalid model/i.test(String(err.message))) return tryNext(i + 1);
+        throw err;
+      });
+    }
+    return tryNext(0);
+  }
+  function openaiOnce(cfg, model, prompt, images) {
+    var content = [{ type: 'text', text: prompt }];
+    (images || []).forEach(function (im) {
+      content.push({ type: 'image_url', image_url: { url: im.dataUrl, detail: 'high' } });
+    });
+    var body = {
+      model: model,
+      temperature: 1.0,
+      max_tokens: 3000,
+      response_format: { type: 'json_object' },
+      messages: [
+        { role: 'system', content: '너는 한국어 암기법 작가다. 반드시 JSON 객체만 출력한다.' },
+        { role: 'user', content: content }
+      ]
+    };
+    return fetch('https://api.openai.com/v1/chat/completions', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + cfg.key },
+      body: JSON.stringify(body)
+    }).then(function (r) {
+      return r.text().then(function (t) {
+        if (!r.ok) throw new Error('OpenAI ' + r.status + ': ' + t.slice(0, 220));
+        return t;
+      });
+    }).then(function (t) {
+      var j = JSON.parse(t);
+      var txt = j.choices && j.choices[0] && j.choices[0].message && j.choices[0].message.content;
+      if (!txt) throw new Error('OpenAI 응답이 비었어요');
+      return parseAiJson(txt);
+    });
+  }
+  function openaiWithFallback(cfg, prompt, images) {
+    var list = [cfg.model].concat(MODELS.openai.filter(function (m) { return m !== cfg.model; }));
+    function tryNext(i) {
+      if (i >= list.length) return Promise.reject(new Error('OpenAI 모델을 찾지 못했어요'));
+      return openaiOnce(cfg, list[i], prompt, images).catch(function (err) {
+        if (/OpenAI 404|model_not_found|does not exist|not supported/i.test(String(err.message))) return tryNext(i + 1);
+        throw err;
+      });
+    }
+    return tryNext(0);
+  }
+  function callAI(cfg, prompt, images) {
+    return cfg.provider === 'openai' ? openaiWithFallback(cfg, prompt, images) : geminiWithFallback(cfg, prompt, images);
+  }
+  function withTimeout(p, ms, label) {
+    return new Promise(function (resolve, reject) {
+      var t = setTimeout(function () { reject(new Error((label || 'AI') + ' time')); }, ms);
+      p.then(function (v) { clearTimeout(t); resolve(v); }, function (e) { clearTimeout(t); reject(e); });
+    });
+  }
+
+  function setAiBusy(on, msg, isErr) {
+    var box = $('#aiStatus');
+    box.hidden = !on;
+    box.textContent = msg || '';
+    box.classList.toggle('err', !!isErr);
+    $('#genBtn').disabled = !!on;
+    $('#aiDripBtn').disabled = !!on;
+  }
+  function cardFromAiItem(it) {
+    var terms = (it.terms && it.terms.length ? it.terms : ['사진 핵심']).map(function (t) { return normTerm(t); });
+    var effect = it.effect || '';
+    var src = terms.map(function (t) { return t.raw; }).join(' · ') + (effect ? ' → ' + effect : '');
+    return { src: src, terms: terms, effect: effect };
+  }
+  function groupsFromAiItems(items, images) {
+    return items.filter(function (it) { return it.cands && it.cands.length; }).map(function (it) {
+      return { card: cardFromAiItem(it), cands: it.cands, note: it.note || '', ai: true, images: images || [] };
+    });
+  }
+
+  function runVisionAi() {
+    var cfg = aiCfg();
+    var images = state.images.slice();
+    if (!images.length) return;
+    if (!cfg.key) {
+      openAiModal('no-key');
+      toast('사진은 무료 Gemini 키만 넣으면 바로 읽어요');
+      return;
+    }
+    var txt = $('#input').value.trim();
+    var prompt = aiPrompt(null, { mode: 'vision', text: txt, imageCount: images.length });
+    setAiBusy(true, 'AI가 사진 ' + images.length + '장에서 시험 핵심을 뽑는 중이에요');
+    withTimeout(callAI(cfg, prompt, images), 60000, 'AI').then(function (items) {
+      var groups = groupsFromAiItems(items, images);
+      setAiBusy(false);
+      if (!groups.length) {
+        toast('사진에서 핵심을 못 찾았어요. 더 선명하게 다시 찍어 주세요');
+        return;
+      }
+      state.groups = groups;
+      renderResults();
+      $('#resultsHead').hidden = false;
+      $('#resultsHead').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      toast('사진에서 ' + groups.length + '개 핵심을 뽑았어요');
+    }).catch(function (err) {
+      console.warn(err);
+      setAiBusy(true, aiErrorMsg(err) + ' — 잠시 뒤 다시 시도해 주세요', true);
+      setTimeout(function () { setAiBusy(false); }, 3600);
+      toast(aiErrorMsg(err));
+    });
+  }
+
+  function runAiAll() {
+    var cfg = aiCfg();
+    if (!cfg.key) { openAiModal('no-key'); return; }
+    var groups = state.groups.slice();
+    var total = groups.length;
+    if (!total) return;
+    var lines = groups.map(function (g) { return g.card.src; }).join('\n');
+    setAiBusy(true, 'AI가 ' + total + '줄 드립을 한 번에 짜는 중이에요');
+    var prompt = aiPrompt(null, { mode: 'textAll', text: lines });
+    withTimeout(callAI(cfg, prompt, []), 60000, 'AI').then(function (items) {
+      var live = state.groups;
+      setAiBusy(false);
+      if (!items.length) { toast('AI가 문장을 못 만들었어요'); return; }
+      var assigns = [];
+      if (items.length === live.length) {
+        items.forEach(function (it, i) { assigns.push({ it: it, g: live[i] }); });
+      } else {
+        var left = live.map(function (_, i) { return i; });
+        items.forEach(function (it) {
+          var t0 = String((it.terms || [])[0] || '').toLowerCase();
+          var found = -1;
+          left.forEach(function (gi) {
+            if (found < 0 && t0 && String(live[gi].card.src).toLowerCase().indexOf(t0) >= 0) found = gi;
+          });
+          if (found >= 0) {
+            assigns.push({ it: it, g: live[found] });
+            left = left.filter(function (x) { return x !== found; });
+          }
+        });
+      }
+      assigns.forEach(function (a) {
+        if (!a.g || !a.it.cands || !a.it.cands.length) return;
+        a.g.cands = a.it.cands.slice(0, 4).concat(a.g.cands.slice(0, 1));
+        a.g.ai = true;
+        if (a.it.note && !a.g.note) a.g.note = a.it.note;
+      });
+      renderResults();
+      toast('AI 드립을 얹었어요');
+    }).catch(function (err) {
+      console.warn(err);
+      setAiBusy(true, aiErrorMsg(err) + ' — 내장 엔진으로 계속할게요', true);
+      setTimeout(function () { setAiBusy(false); }, 3200);
+      toast(aiErrorMsg(err));
+    });
+  }
+
+  function aiRedoGroup(g) {
+    var cfg = aiCfg();
+    if (!cfg.key) { openAiModal('no-key'); return; }
+    var hasImg = g.images && g.images.length;
+    setAiBusy(true, '이 카드만 AI로 다시 뽑는 중이에요');
+    var prompt = aiPrompt(g.card, { mode: hasImg ? 'vision' : 'text', text: g.card.src, imageCount: hasImg ? g.images.length : 0 });
+    withTimeout(callAI(cfg, prompt, hasImg ? g.images : []), hasImg ? 60000 : 45000, 'AI').then(function (items) {
+      var cands = [];
+      items.forEach(function (it) { cands = cands.concat(it.cands || []); });
+      setAiBusy(false);
+      if (!cands.length) { toast('다시 뽑지 못했어요'); return; }
+      g.cands = cands.slice(0, 4);
+      g.ai = true;
+      renderResults();
+      toast('AI로 다시 뽑았어요');
+    }).catch(function (err) {
+      console.warn(err);
+      setAiBusy(true, aiErrorMsg(err), true);
+      setTimeout(function () { setAiBusy(false); }, 3000);
+      toast(aiErrorMsg(err));
+    });
+  }
+
+  function aiDrip() {
+    var cfg = aiCfg();
+    if (!cfg.key) {
+      openAiModal('drip');
+      toast('무료 Gemini 키만 넣으면 AI 드립이 바로 나와요');
+      return;
+    }
+    var text = $('#input').value;
+    if (!text.trim() && !state.images.length) {
+      toast('외울 내용이나 사진을 먼저 넣어 주세요');
+      $('#input').focus();
+      return;
+    }
+    if (state.images.length) { runVisionAi(); return; }
+    var cards = parseInput(text);
+    if (!cards.length) { toast('한 줄 이상 적어 주세요'); return; }
+    state.groups = cards.map(function (c, i) {
+      return { card: c, cands: candidatesFor(c, (hashStr(c.src) ^ state.seed ^ (i * 7919)) >>> 0) };
+    });
+    renderResults();
+    runAiAll();
+  }
 
   /* ------------------------------------------------------------------ *
-   * 11. 이벤트
+   * 12. 이벤트
    * ------------------------------------------------------------------ */
   function switchTab(name) {
     $$('.tab').forEach(function (b) {
@@ -1675,56 +2192,25 @@ textarea#input:focus{border-color:#a9c8f6;box-shadow:0 0 0 4px rgba(47,111,237,.
 
   function runGenerate() {
     var text = $('#input').value;
-    if (!text.trim()) { toast('외울 내용을 먼저 적어 주세요'); $('#input').focus(); return; }
-    var cards = parseInput(text);
-    if (!cards.length) { toast('한 줄 이상 적어 주세요'); return; }
-    state.groups = cards.map(function (c) { return { card: c, cands: [] }; });
-    regenerate();
-    var head = $('#resultsHead');
-    head.hidden = false;
-    if (state.groups.length) head.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    var cards = text.trim() ? parseInput(text) : [];
+    if (!cards.length && !state.images.length) {
+      toast('외울 내용이나 슬라이드 사진을 먼저 넣어 주세요');
+      $('#input').focus();
+      return;
+    }
+    if (cards.length) {
+      state.groups = cards.map(function (c) { return { card: c, cands: [] }; });
+      regenerate();
+      var head = $('#resultsHead');
+      head.hidden = false;
+      head.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    } else {
+      state.groups = [];
+      renderResults();
+    }
+    if (state.images.length) { runVisionAi(); return; }
     var cfg = aiCfg();
     if (cfg.on && cfg.key) runAiAll();
-  }
-
-  function runAiAll() {
-    var cfg = aiCfg();
-    var btn = $('#genBtn');
-    btn.disabled = true;
-    var old = btn.textContent;
-    btn.textContent = '🤖 AI가 생각 중…';
-    var idx = 0;
-    var failed = false;
-    var told = false;
-    function next() {
-      if (idx >= state.groups.length) {
-        btn.disabled = false; btn.textContent = old;
-        if (!failed) toast('AI 암기법을 얹었어요');
-        return;
-      }
-      var g = state.groups[idx];
-      var call = cfg.provider === 'gemini' ? callGemini : callOpenAI;
-      var done = false;
-      var timer = setTimeout(function () {
-        if (done) return;
-        done = true; failed = true;
-        if (!told) { told = true; toast('AI 응답이 늦어 내장 엔진 결과를 보여드려요'); }
-        idx++; next();
-      }, 30000);
-      call(cfg, g.card).then(function (cands) {
-        if (done) return; done = true; clearTimeout(timer);
-        if (cands.length) g.cands = cands.concat(g.cands.slice(0, 1));
-        renderResults();
-        idx++; next();
-      }).catch(function (err) {
-        if (done) return; done = true; clearTimeout(timer);
-        failed = true;
-        console.warn(err);
-        if (!told) { told = true; toast('AI 호출 실패 — 내장 엔진으로 계속합니다'); }
-        idx++; next();
-      });
-    }
-    next();
   }
 
   function cardFromEl(el) {
@@ -1737,6 +2223,16 @@ textarea#input:focus{border-color:#a9c8f6;box-shadow:0 0 0 4px rgba(47,111,237,.
   document.addEventListener('click', function (ev) {
     var tab = ev.target.closest('.tab');
     if (tab) { switchTab(tab.getAttribute('data-tab')); return; }
+
+    var imgDel = ev.target.closest('[data-imgdel]');
+    if (imgDel) {
+      var iid = imgDel.getAttribute('data-imgdel');
+      state.images = state.images.filter(function (x) { return x.id !== iid; });
+      renderThumbs();
+      return;
+    }
+    if (ev.target.closest('#pickImg')) { $('#fileInput').click(); return; }
+    if (ev.target.closest('#aiDripBtn')) { aiDrip(); return; }
 
     var chip = ev.target.closest('.chip');
     if (chip) {
@@ -1790,6 +2286,7 @@ textarea#input:focus{border-color:#a9c8f6;box-shadow:0 0 0 4px rgba(47,111,237,.
       } else if (act === 'again') {
         var gi2 = +found.el.getAttribute('data-g'), ci2 = +found.el.getAttribute('data-c');
         var g2 = state.groups[gi2];
+        if (g2 && g2.ai && aiHasKey()) { aiRedoGroup(g2); return; }
         var rr = mulberry32((Date.now() ^ (ci2 * 131)) >>> 0);
         var nc;
         if (found.cand.style === 'story') nc = makeStory(g2.card, rr);
@@ -1855,6 +2352,7 @@ textarea#input:focus{border-color:#a9c8f6;box-shadow:0 0 0 4px rgba(47,111,237,.
     }
     if (ev.target.closest('#clearBtn')) {
       $('#input').value = '';
+      clearImages();
       state.groups = [];
       renderResults();
       $('#input').focus();
@@ -1892,8 +2390,54 @@ textarea#input:focus{border-color:#a9c8f6;box-shadow:0 0 0 4px rgba(47,111,237,.
     if (ev.target.id === 'aiProvider') {
       $('#aiModel').value = '';
       fillModels(ev.target.value, '');
+      $('#aiKey').placeholder = ev.target.value === 'openai'
+        ? (ev.target.value === 'openai' ? 'sk-... (OpenAI)' : '') : 'AIza... (Gemini) — 무료 키 추천';
+    }
+    if (ev.target.id === 'fileInput') {
+      addFiles(ev.target.files);
+      ev.target.value = '';
     }
   });
+
+  (function bindPhotoInputs() {
+    var zone = $('#attachZone');
+    if (!zone) return;
+    ['dragenter', 'dragover'].forEach(function (t) {
+      zone.addEventListener(t, function (ev) { ev.preventDefault(); zone.classList.add('drag'); });
+    });
+    ['dragleave', 'dragend', 'drop'].forEach(function (t) {
+      zone.addEventListener(t, function (ev) {
+        if (t === 'dragleave' && zone.contains(ev.relatedTarget)) return;
+        zone.classList.remove('drag');
+      });
+    });
+    zone.addEventListener('drop', function (ev) {
+      ev.preventDefault();
+      if (ev.dataTransfer) addFiles(ev.dataTransfer.files);
+    });
+    // 페이지 바깥에 떨어뜨렸을 때 브라우저가 사진을 새 탭으로 여는 것을 막는다.
+    window.addEventListener('dragover', function (ev) { ev.preventDefault(); });
+    window.addEventListener('drop', function (ev) {
+      if (zone.contains(ev.target)) return;
+      if (ev.dataTransfer && ev.dataTransfer.files && ev.dataTransfer.files.length) {
+        ev.preventDefault();
+        addFiles(ev.dataTransfer.files);
+      }
+    });
+    document.addEventListener('paste', function (ev) {
+      if (!$('#panel-make').classList.contains('active')) return;
+      var cd = ev.clipboardData;
+      if (!cd) return;
+      var files = [];
+      Array.prototype.forEach.call(cd.items || [], function (it) {
+        if (it.kind === 'file' && /^image\//.test(it.type)) {
+          var f = it.getAsFile();
+          if (f) files.push(f);
+        }
+      });
+      if (files.length) { ev.preventDefault(); addFiles(files); }
+    });
+  })();
 
   document.addEventListener('input', function (ev) {
     if (ev.target.id === 'input') {
@@ -1907,20 +2451,24 @@ textarea#input:focus{border-color:#a9c8f6;box-shadow:0 0 0 4px rgba(47,111,237,.
   });
 
   $('#aiSave').addEventListener('click', function () {
+    var old = aiCfg();
+    var key = $('#aiKey').value.trim();
+    var isNewKey = !!key && key !== old.key;
     var cfg = {
-      on: $('#aiToggle').checked,
+      on: key ? (isNewKey ? true : $('#aiToggle').checked) : false,
       provider: $('#aiProvider').value,
-      key: $('#aiKey').value.trim(),
+      key: key,
       model: $('#aiModel').value
     };
-    if (cfg.on && !cfg.key) { toast('키를 넣어야 AI 모드를 켤 수 있어요'); return; }
+    if (!cfg.key) { toast('키를 먼저 넣어 주세요 — 위 3단계면 30초예요'); return; }
     LS.set(AI_KEY, cfg);
     setAiBadge();
     $('#aiModal').classList.remove('open');
-    toast(cfg.on ? 'AI 모드를 켰어요' : '내장 엔진으로 생성합니다');
+    if (isNewKey) toast('키 저장 완료 — AI 모드가 켜졌어요');
+    else toast(cfg.on ? 'AI 모드를 켰어요' : 'AI 모드를 껐어요');
   });
   $('#aiForget').addEventListener('click', function () {
-    LS.set(AI_KEY, { on: false, provider: 'openai', key: '', model: 'gpt-4o-mini' });
+    LS.set(AI_KEY, { on: false, provider: 'gemini', key: '', model: 'gemini-2.5-flash' });
     $('#aiKey').value = '';
     $('#aiToggle').checked = false;
     setAiBadge();
@@ -1962,7 +2510,8 @@ textarea#input:focus{border-color:#a9c8f6;box-shadow:0 0 0 4px rgba(47,111,237,.
    * ------------------------------------------------------------------ */
   updateDeckUI();
   setAiBadge();
-  fillModels('openai', 'gpt-4o-mini');
+  renderThumbs();
+  fillModels('gemini', 'gemini-2.5-flash');
 
   // 테스트/디버그용 (브라우저 콘솔에서 확인 가능)
   window.__mnemo = {
@@ -1971,7 +2520,10 @@ textarea#input:focus{border-color:#a9c8f6;box-shadow:0 0 0 4px rgba(47,111,237,.
     phonetic: phonetic,
     analyzeWord: analyzeWord,
     getDeck: getDeck,
-    state: state
+    addFiles: addFiles,
+    state: state,
+    parseAiJson: parseAiJson,
+    aiPrompt: aiPrompt
   };
 })();
 
