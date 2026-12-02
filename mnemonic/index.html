@@ -1356,14 +1356,14 @@ textarea#input:focus{border-color:#a9c8f6;box-shadow:0 0 0 4px rgba(47,111,237,.
     var pLastI = josaOf(P[P.length - 1], 'i'), pLastE = josaOf(P[P.length - 1], 'eul');
     if (anchors.length === 1) {
       if (mode === 0) html = esc(place) + '에서 ' + first + ' 혼자 ' + esc(clause) + '.';
-      else if (mode === 1) html = esc(person) + '이 ' + esc(place) + '에서 ' + first + p0e + ' 보고 ' + esc(clause) + '.';
+      else if (mode === 1) html = esc(person) + josaOf(person, 'i') + ' ' + esc(place) + '에서 ' + first + p0e + ' 보고 ' + esc(clause) + '.';
       else html = '오늘 ' + esc(place) + '. ' + first + ' 혼자 ' + esc(clause) + '.';
     } else if (mode === 0) {
       html = esc(place) + '에서 ' + first + p0r + ' ' + rest + pLastI + ' 마주쳤어. 결국 ' + esc(clause) + '.';
     } else if (mode === 1) {
-      html = first + p0r + ' ' + rest + '이 ' + esc(place) + '에서 만났어. 그러고 ' + esc(clause) + '.';
+      html = first + p0r + ' ' + rest + pLastI + ' ' + esc(place) + '에서 만났어. 그러고 ' + esc(clause) + '.';
     } else {
-      html = '오늘 ' + esc(place) + '. ' + esc(person) + '이 ' + first + p0r + ' ' + rest + pLastE + ' 불렀어. 근데 ' + esc(clause) + '.';
+      html = '오늘 ' + esc(place) + '. ' + esc(person) + josaOf(person, 'i') + ' ' + first + p0r + ' ' + rest + pLastE + ' 불렀어. 근데 ' + esc(clause) + '.';
     }
     var plain = anchors.map(function (a) { return a.plain; }).join(' ') + ' — ' + clause;
     return {
