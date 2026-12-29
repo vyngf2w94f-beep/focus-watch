@@ -14,3 +14,11 @@
 - 기록은 브라우저 localStorage에만 저장 — 외부로 전송되지 않습니다
 
 > 참고: 집중 감시소는 `focus-watch/index.html` 원본을 그대로 올린 정적 배포본입니다.
+
+## 윷놀이 한 판 (`yut/`)
+
+컴퓨터와 1:1로 두는 윷놀이입니다. → https://vyngf2w94f-beep.github.io/focus-watch/yut/
+
+- 말 4개씩, 잡기·업기·지름길·빽도, 윷·모와 잡기는 한 번 더
+- 상대 3단계: 병아리(쉬움), 까치(보통), 호랑이(어려움)
+- 두던 판과 전적은 브라우저 localStorage에만 저장. 글꼴만 Google Fonts에서 불러옵니다
